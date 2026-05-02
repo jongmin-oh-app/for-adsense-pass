@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://xn--lk3bu3n36a.com/sitemap.xml

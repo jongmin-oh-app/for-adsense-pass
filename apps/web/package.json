@@ -6,7 +6,7 @@
   "scripts": {
     "generate": "tsx scripts/generate-content.ts",
     "dev": "tsx scripts/generate-content.ts && vite",
-    "build": "tsx scripts/generate-content.ts && tsc -b && vite build",
+    "build": "tsx scripts/generate-content.ts && tsc -b && vite build && tsx scripts/prerender.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
