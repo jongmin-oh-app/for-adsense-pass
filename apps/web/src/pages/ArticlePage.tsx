@@ -32,6 +32,15 @@ export default function ArticlePage() {
         {article.title}
       </h1>
 
+      {article.image && (
+        <img
+          src={article.image}
+          alt={article.title}
+          className="w-full rounded-xl mb-8 md:mb-10"
+          loading="lazy"
+        />
+      )}
+
       <div
         className="prose prose-warm max-w-none
           prose-headings:font-semibold prose-headings:tracking-tight prose-headings:text-warm-900

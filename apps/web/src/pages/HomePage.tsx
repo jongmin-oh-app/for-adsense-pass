@@ -55,18 +55,28 @@ export default function HomePage() {
             <Link
               to={`/article/${a.slug}`}
               data-testid="article-link"
-              className="group block rounded-xl border border-warm-200 bg-white p-5 md:p-6 transition-all hover:border-sage-500/40 hover:shadow-[0_2px_12px_rgba(107,143,113,0.08)]"
+              className="group flex gap-4 md:gap-5 rounded-xl border border-warm-200 bg-white p-4 md:p-5 transition-all hover:border-sage-500/40 hover:shadow-[0_2px_12px_rgba(107,143,113,0.08)]"
             >
-              <div className="flex items-center gap-1.5 text-[13px] text-warm-500 mb-2.5">
-                <CategoryIcon category={a.category} />
-                <span>{categoryName[a.category]}</span>
+              {a.image && (
+                <img
+                  src={`${a.image}&w=200&h=200`}
+                  alt=""
+                  className="w-20 h-20 md:w-24 md:h-24 rounded-lg object-cover shrink-0"
+                  loading="lazy"
+                />
+              )}
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 text-[13px] text-warm-500 mb-1.5">
+                  <CategoryIcon category={a.category} />
+                  <span>{categoryName[a.category]}</span>
+                </div>
+                <h2 className="text-[16px] md:text-[17px] font-semibold text-warm-900 group-hover:text-sage-700 transition-colors leading-snug">
+                  {a.title}
+                </h2>
+                <p className="mt-1.5 text-[14px] text-warm-500 leading-relaxed line-clamp-2">
+                  {a.excerpt}
+                </p>
               </div>
-              <h2 className="text-[17px] md:text-[18px] font-semibold text-warm-900 group-hover:text-sage-700 transition-colors leading-snug">
-                {a.title}
-              </h2>
-              <p className="mt-2 text-[14px] md:text-[15px] text-warm-500 leading-relaxed line-clamp-2">
-                {a.excerpt}
-              </p>
             </Link>
           </article>
         ))}

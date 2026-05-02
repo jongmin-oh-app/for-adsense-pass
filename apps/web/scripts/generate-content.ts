@@ -18,6 +18,7 @@ interface RawArticle {
   slug: string;
   title: string;
   excerpt: string;
+  image: string | null;
   html: string;
   category: string;
   order: number;
@@ -38,7 +39,7 @@ function extractExcerpt(md: string): string {
   const lines = md.split("\n");
   for (const line of lines) {
     const trimmed = line.trim();
-    if (trimmed && !trimmed.startsWith("#") && !trimmed.startsWith("---") && !trimmed.startsWith("*")) {
+    if (trimmed && !trimmed.startsWith("#") && !trimmed.startsWith("---") && !trimmed.startsWith("*") && !trimmed.startsWith("![")) {
       return trimmed.length > 150 ? trimmed.slice(0, 150) + "..." : trimmed;
     }
   }
@@ -56,11 +57,17 @@ function processArticles(): RawArticle[] {
       const md = readFileSync(join(dirPath, file), "utf-8");
       const slug = basename(file, ".md");
       const orderMatch = slug.match(/^(\d+)/);
+      const imageMatch = md.match(/^!\[.*?\]\((.*?)\)\s*$/m);
+      const body = md
+        .replace(/^#\s+.+$/m, "")
+        .replace(/^!\[.*?\]\(.*?\)\s*$/gm, "")
+        .trim();
       articles.push({
         slug,
         title: extractTitle(md),
         excerpt: extractExcerpt(md),
-        html: marked.parse(md) as string,
+        image: imageMatch ? imageMatch[1] : null,
+        html: marked.parse(body) as string,
         category: categoryDir,
         order: orderMatch ? parseInt(orderMatch[1]) : 0,
       });
@@ -94,6 +101,7 @@ export interface Article {
   slug: string;
   title: string;
   excerpt: string;
+  image: string | null;
   html: string;
   category: string;
   order: number;
